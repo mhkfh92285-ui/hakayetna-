@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d1b">
+<title>حكايتنا يا رحمه ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+:root{--pink:#f3a6c4;--pink2:#ff6fa9;--text:#fff1f7;--muted:#c9afbd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#49233d 0%,#1b1020 42%,#0e0912 100%);color:var(--text);font-family:Cairo,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px}
+main{width:min(760px,92%);margin:auto;padding:28px 0 70px;position:relative}
+#lock{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,#3a1a30,#120910 80%);display:flex;align-items:center;justify-content:center;padding:24px;transition:.6s}
+#lock.hide{opacity:0;pointer-events:none;transform:scale(1.05)}
+.lock-card{text-align:center;width:100%;max-width:340px}
+.lock-card .big-heart{font-size:60px;animation:pulse 1.5s infinite}
+.lock-card h1{font-size:26px;margin:12px 0 20px}
+.lock-input{width:100%;padding:15px;border-radius:16px;border:1px solid #75435f;background:rgba(255,255,255,.08);color:#fff;font-size:18px;text-align:center;outline:none}
+.lock-input::placeholder{color:#c9afbd}
+.error{color:#ff9eb5;font-size:14px;min-height:22px;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#f5bad0;font-size:13px}.heart{font-size:25px;animation:pulse 1.5s infinite}
+.hero{text-align:center;padding:42px 10px 24px}.eyebrow{color:var(--pink);letter-spacing:2px;font-size:13px}.hero h1{font-family:Amiri,serif;font-size:clamp(38px,8vw,64px);line-height:1.3;margin:8px 0;color:#ffe3ef;text-shadow:0 0 25px #ff6fa966}.hero p{color:var(--muted);margin:0 auto;max-width:500px;line-height:2}
+.photo-wrap{width:190px;height:190px;margin:24px auto 12px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#ffd2e3,#a84e7a,#f6b3cf);box-shadow:0 0 45px #f36ba644;position:relative}
+.photo-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1b101e}
+.photo-placeholder{position:absolute;inset:6px;border-radius:50%;display:grid;place-items:center;background:#1b101e;color:#eeb4cc;font-size:14px;line-height:1.8;padding:20px;text-align:center}
+.photo-wrap.has-photo .photo-placeholder{display:none}
+.uploads{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 30px}
+.file-label,.btn{border:1px solid #75435f;background:#2b1a2c;color:#ffe5ef;border-radius:999px;padding:10px 17px;font:600 13px Cairo;cursor:pointer;transition:.2s}
+.file-label:hover,.btn:hover{transform:translateY(-2px);background:#48243b}.file-label input{display:none}
+.section{margin:22px 0;padding:23px;border:1px solid #75435f88;border-radius:24px;background:linear-gradient(145deg,#28182bdf,#1b1221ed);box-shadow:0 14px 40px #0003}
+.section h2{font-family:Amiri,serif;font-size:28px;text-align:center;margin:0 0 14px;color:#ffd8e8}
+.counter{text-align:center}.counter .lead{color:var(--muted);font-size:14px}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0 8px}
+.num{background:#130d19;border:1px solid #75435f77;border-radius:16px;padding:14px 4px}.num strong{display:block;font-size:clamp(23px,5vw,34px);color:#ffc5dc;font-weight:700}.num span{font-size:12px;color:var(--muted)}
+.date-line{font-size:13px;color:#d7b6c6;margin-top:12px}
+.music{display:flex;align-items:center;gap:14px;background:#160f1c;border:1px solid #75435f88;border-radius:18px;padding:15px}
+.disc{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f7c2d7,#b85c83);font-size:25px;animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.playing{animation-play-state:running}.music-info{flex:1;min-width:0}.music-info b{display:block}.music-info small{color:var(--muted)}audio{width:100%;height:32px;margin-top:7px}
+.message{font-size:16px;line-height:2.25;color:#f6dce8;white-space:pre-line}.message p{margin:0 0 14px}.signature{text-align:left;color:#f3a6c4;font-family:Amiri,serif;font-size:23px;margin-top:20px}
+.quote{text-align:center;font-family:Amiri,serif;font-size:24px;color:#ffd4e5;line-height:1.9;padding:10px}
+.surprise{text-align:center}.surprise .hidden-note{display:none;text-align:right;line-height:2;color:#ffe2ed;margin-top:18px;padding:18px;background:#160e1b;border-radius:17px;border:1px dashed #b66b8b}.surprise .hidden-note.show{display:block;animation:fade .7s}
+.btn.primary{background:linear-gradient(135deg,#f5b2cd,#c85d91);color:#351526;border:0;font-size:15px;padding:13px 25px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.gallery-item{position:relative;border-radius:18px;overflow:hidden;background:#130d19;border:1px solid #75435f77;min-height:170px}
+.gallery-item img,.gallery-item video{width:100%;height:100%;min-height:170px;max-height:280px;object-fit:cover;display:block;background:#000}
+.gallery-item .cap{position:absolute;bottom:0;left:0;right:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:13px;text-align:center;pointer-events:none}
+.main-video{border-radius:20px;overflow:hidden;border:1px solid #75435f77;margin-top:14px}
+.main-video video{width:100%;display:block;background:#000;max-height:420px;object-fit:cover}
+footer{text-align:center;color:#a98a9b;font-size:12px;padding:25px 0}
+.float-heart{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-card{width:100%;max-width:390px;background:#271220;border:1px solid #75435f;border-radius:26px;padding:26px 20px;text-align:center;animation:fade .35s}
+.envelope-btn{width:100%;padding:22px;border-radius:18px;border:1px solid #75435f;background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font:700 15px Cairo}
+.envelope-letter{display:none;text-align:right;line-height:2.1;margin-top:15px}
+.envelope-letter.open{display:block}
+@keyframes pulse{50%{transform:scale(1.18)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){main{width:92%;padding-top:18px}.section{padding:18px}.numbers{gap:5px}.num{padding:11px 2px}.num span{font-size:10px}.message{font-size:15px}.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="lock-card">
+    <div class="big-heart">💗</div>
+    <h1>افتحي هديتك يا رحمه ❤️</h1>
+    <input id="passInput" class="lock-input" type="text" placeholder="كلمة السر 🔒" autocomplete="off">
+    <div id="errorMsg" class="error"></div>
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="unlock()">دخول 💕</button>
+    <p style="color:#a98a9b;font-size:12px;margin-top:15px">Made with love, especially for Rahma</p>
+  </div>
+</div>
+
+<main>
+  <div class="top"><span>حكايتنا الصغيرة ✨</span><span class="heart">💗</span></div>
+  <header class="hero">
+    <div class="eyebrow">إلى الشخص الأقرب لقلبي</div>
+    <h1 id="heroTitle">كل الحكايات تبدأ بكِ يا رحمه ❤️</h1>
+    <p>هنا جمعت لكِ بعض الكلمات والذكريات، لتعرفي كم أنتِ غالية على قلبي.</p>
+    <div class="photo-wrap has-photo" id="photoWrap">
+      <img id="photo" src="٢٠٢٦١٠٢٥_١٤٣٠٥٦.jpg" alt="صورتنا">
+      <div class="photo-placeholder" style="display:none">صورتكِ هنا<br>♡ Photo ♡</div>
+    </div>
+    <div class="uploads">
+      <label class="file-label"><input id="audioInput" type="file" accept="audio/*"></label>
+    </div>
+  </header>
+
+  <section class="section counter">
+    <h2>من يوم ما بدأت حكايتنا ⏳</h2>
+    <div class="lead">كل ثانية معكِ لها حكاية</div>
+    <div class="numbers">
+      <div class="num"><strong id="days">0</strong><span>يوم</span></div>
+      <div class="num"><strong id="hours">00</strong><span>ساعة</span></div>
+      <div class="num"><strong id="minutes">00</strong><span>دقيقة</span></div>
+      <div class="num"><strong id="seconds">00</strong><span>ثانية</span></div>
+    </div>
+    <div class="date-line" id="dateLine">بدأت حكايتنا يوم 22 يوليو 2026 ❤️</div>
+    <p style="color:var(--pink);font-weight:700;margin-top:10px">وكل ثانية بحبك أكتر ❤️</p>
+  </section>
+
+  <section class="section">
+    <h2>فيديو لينا 🎬❤️</h2>
+    <p style="color:var(--muted);font-size:13px;text-align:center">ده هيشتغل لوحده أول ما تدخلي الموقع</p>
+    <div class="main-video">
+      <video id="mainVideo" src="WhatsApp Video 2026-12-19 at 4.24.19 PM.mp4" autoplay muted loop playsinline controls preload="auto"></video>
+    </div>
+    <p style="text-align:center;margin-top:10px;color:var(--pink)">لو عاد بي الزمان الف مره سأختارك في كل مره ❤️</p>
+  </section>
+
+  <section class="section">
+    <h2>أغنيتنا 🎶</h2>
+    <div class="music">
+      <div class="disc" id="disc">♫</div>
+      <div class="music-info"><b>موسيقى لذكرياتنا</b><small id="audioName">اختار ملف الأغنية من جهازك</small>
+        <audio id="player" src="WhatsApp Audio 2026-12-19 at 4.37.28 PM.mpeg" controls preload="none"></audio>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:12px;text-align:center;margin-top:8px">لو حطيت ملف اسمه song.mp3 جنب الموقع هتشتغل لوحدها، أو اختارها من موبايلك</p>
+  </section>
+
+  <section class="section">
+    <h2>Our Beautiful Memories 💕</h2>
+    <p style="color:var(--muted);font-size:13px;text-align:center;line-height:1.9">كل ذكرياتنا في مكان واحد</p>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="WhatsApp Image 2026-12-19 at 4.24.13 PM.jpeg" alt="ذكرى">
+        <div class="cap">❤️ احلي حد هخش بيه السنه الجديده</div>
+      </div>
+      <div class="gallery-item">
+        <img src="WhatsApp Image 2026-12-19 at 4.24.19 PM.jpeg" alt="ذكرى">
+        <div class="cap">❤️ بحبك</div>
+      </div>
+      <div class="gallery-item">
+        <img src="WhatsApp Image 2026-12-19 at 4.24.13 PM.jpeg" alt="ذكرى">
+        <div class="cap">🎄 يوم مش هنساه</div>
+      </div>
+      <div class="gallery-item">
+        <video src="WhatsApp Video 2026-12-19 at 4.24.19 PM.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <div class="cap">💬 اول مره نتكلم مع بعض</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>عايز أقولك حاجة... 💌</h2>
+    <div class="message" id="mainMessage">
+      <p>يا رحمه، يمكن مش بعرف أعبّر كل يوم عن اللي جوايا، لكن الحقيقة إن وجودك في حياتي فرق معايا كتير.</p>
+      <p>ضحكتك بتفرّح قلبي، وكلامك بيهوّن عليّ أي يوم صعب. بحب تفاصيلك الصغيرة، وطريقتك، وكل حاجة بتخليكي أنتِ.</p>
+      <p>مش بوعدك إن كل الأيام هتكون مثالية، لكن أوعدك إني أفضل أحاول أخلي وجودي في حياتك سبب للراحة والفرحة، وأفضل أختارك كل يوم.</p>
+    </div>
+    <div class="signature">بحبك يا رحمه... دايمًا ❤️</div>
+  </section>
+
+  <section class="section">
+    <div class="quote">"أجمل صدفة في عمري، كانت اليوم اللي جمعني بيكِ يا رحمه." 💞</div>
+  </section>
+
+  <section class="section">
+    <h2>ملحوظة مهمة جداً!! 👇</h2>
+    <div class="surprise">
+      <p style="color:var(--muted)">ماتخافيش مرة جاية!! دوسي هنا كده</p>
+      <button class="btn primary" id="prankBtn">دوسي هنا كده 😂</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>رسالة صغيرة ليكِ 🎁</h2>
+    <div class="surprise">
+      <p style="color:var(--muted)">فيه كلام مخبّيهولك... اضغطي على الزر وشوفيه</p>
+      <button class="btn primary" id="surpriseBtn">افتحي المفاجأة 💗</button>
+      <div class="hidden-note" id="hiddenNote">لو رجع بيا الزمن واخترت من أول وجديد، هختارك أنتِ برضه يا رحمه. وجودك مش مجرد تفصيلة حلوة في حياتي؛ وجودك من الحاجات اللي بتخلّي للحياة معنى أجمل. ربنا يديم ضحكتك في الدنيا، ويديمك نعمة في حياتي. ❤️</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>عندي ليكي رسالة صغيرة.. ✨</h2>
+    <button class="envelope-btn" id="openLetterBtn">✉️<br>اضغطي علشان تفتحي الجواب</button>
+    <div class="envelope-letter" id="envelopeLetter">
+      <h4 style="color:var(--pink)">حبيبتي وأغلى ما عندي..</h4>
+      <p>كنت عايز أقولك إن وجودك في حياتي هو أكبر نعمة ربنا رزقني بيها. إنتي مش بس حبيبتي، إنتي المكان اللي بهرب فيه من كل الدنيا وبحس فيه إني مطمن.</p>
+      <p>ضحكتك بتخلي أي يوم صعب يمر بسلام، وعينيكي فيها حكايات بتخليني أحبك كل ثانية من أول وجديد.</p>
+      <p>خليكي دايما جنبي يا رحمه، لان الدنيا من غيرك ناقصة، ومعاكي كاملة ومستقرة. بحبك جدا ❤️</p>
+      <div style="text-align:center;color:var(--pink);font-weight:800;margin-top:15px">لأخر العمر.. حبيبك اللي بيحبك للأبد ❤️</div>
+      <div style="text-align:center"><button class="btn" id="closeLetterBtn" style="margin-top:15px">إغلاق الرسالة</button></div>
+    </div>
+  </section>
+
+  <footer>صُنعت بكل حب ❤️ — حكايتنا يا رحمه تستحق أن تُروى</footer>
+</main>
+
+<div class="modal" id="prankModal">
+  <div class="modal-card">
+    <div style="font-size:40px">😂😂😂</div>
+    <h3 style="font-size:22px">خدعتك يا رحمه! 😄</h3>
+    <p style="color:var(--muted);line-height:1.9;margin:12px 0 18px">
+      بس علشان دوستي على الزرار ده، لازم تعرفي...<br>
+      <strong style="color:var(--pink)">إنتي أحسن حاجة وصلت في حياتي ❤️</strong><br>
+      لما بتضحكي، كل الحزن بيروح من قلبي... ودايماً آخر حاجة بفكر فيها قبل ما أنام إنك إنتي بتضحكي ليا في اليوم اللي بعده 🥰
+    </p>
+    <button class="btn primary" style="width:100%" onclick="document.getElementById('prankModal').classList.remove('show')">تمام يا حبيبتي 💋</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PASSWORD = "love";
+let startDate = new Date('2026-07-22T07:59:50');
+
+function unlock(){
+  const v = $('passInput').value.trim().toLowerCase();
+  if(v === PASSWORD){
+    $('lock').classList.add('hide');
+    window.scrollTo(0,0);
+    document.querySelectorAll('video').forEach(v=>{
+      v.muted = true;
+      v.play().catch(()=>{});
+    });
+  } else {
+    $('errorMsg').textContent = "كلمة السر غلط يا رحمه، جربي تاني 😄";
+    $('passInput').value = '';
+  }
+}
+$('passInput').addEventListener('keydown', e => { if(e.key==='Enter') unlock(); });
+
+function updateCounter(){
+  const now = new Date(); let diff = Math.max(0, now - startDate);
+  const days = Math.floor(diff/86400000); diff %= 86400000;
+  const hours = Math.floor(diff/3600000); diff %= 3600000;
+  const minutes = Math.floor(diff/60000); const seconds = Math.floor((diff%60000)/1000);
+  $('days').textContent = days;
+  $('hours').textContent = String(hours).padStart(2,'0');
+  $('minutes').textContent = String(minutes).padStart(2,'0');
+  $('seconds').textContent = String(seconds).padStart(2,'0');
+}
+updateCounter(); setInterval(updateCounter,1000);
+
+$('audioInput').addEventListener('change', e=>{
+  const file=e.target.files[0]; if(!file)return;
+  $('player').src=URL.createObjectURL(file); $('audioName').textContent=file.name; $('player').load();
+});
+$('player').addEventListener('play',()=>$('disc').classList.add('playing'));
+$('player').addEventListener('pause',()=>$('disc').classList.remove('playing'));
+
+$('surpriseBtn').addEventListener('click',()=>{
+  $('hiddenNote').classList.toggle('show');
+  $('surpriseBtn').textContent=$('hiddenNote').classList.contains('show')?'اقفلي الرسالة 💗':'افتحي المفاجأة 💗';
+});
+$('prankBtn').addEventListener('click',()=> $('prankModal').classList.add('show'));
+$('openLetterBtn').addEventListener('click',()=>{
+  $('openLetterBtn').style.display='none';
+  $('envelopeLetter').classList.add('open');
+});
+$('closeLetterBtn').addEventListener('click',()=>{
+  $('envelopeLetter').classList.remove('open');
+  $('openLetterBtn').style.display='block';
+});
+function floatingHeart(){
+  const h=document.createElement('span');h.className='float-heart';h.textContent=['💗','💕','❤️','✨'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),15000);
+}
+setInterval(floatingHeart,1700);
+</script>
+</body>
+</html>
